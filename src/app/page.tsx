@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { SiteFooter, SiteHeader } from "./components/site-chrome";
+
 const services = [
   {
     number: "01",
@@ -48,23 +51,8 @@ function ArrowIcon() {
 export default function Home() {
   return (
     <main>
-      <div className="announcement">
-        <span className="announcement-dot" />
-        INDEPENDENT DIGITAL STUDIO <span className="announcement-divider">/</span> PHILIPPINES
-      </div>
-
-      <header className="site-header shell">
-        <a className="brand" href="#home" aria-label="Asteron Interactive home">
-          <span className="brand-mark">A</span>
-          <span className="brand-name">ASTERON<span>INTERACTIVE</span></span>
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#about">About</a>
-          <a href="#services">What we do</a>
-          <a href="#work">Our work</a>
-        </nav>
-        <a className="header-contact" href="#contact">Let&apos;s talk <ArrowIcon /></a>
-      </header>
+      <SiteHeader />
+      {/* Existing homepage sections remain the primary landing experience. */}
 
       <section className="hero shell" id="home">
         <div className="hero-copy">
@@ -165,16 +153,13 @@ export default function Home() {
           <div className="contact-right">
             <p>Have a project, a question, or an interesting problem to solve? We&apos;d be glad to hear about it.</p>
             <a className="button button-primary" href="mailto:hello@asteroninteractive.com">Get in touch <ArrowIcon /></a>
-            <span className="contact-small">Email address is a proposed placeholder. Replace it before launch.</span>
+            <span className="contact-small">Asteron Interactive · Daniel Melchizedek A. Jimenez</span>
           </div>
         </div>
       </section>
 
-      <footer className="site-footer shell">
-        <a className="brand footer-brand" href="#home"><span className="brand-mark">A</span><span className="brand-name">ASTERON<span>INTERACTIVE</span></span></a>
-        <p>Building tomorrow&apos;s digital experiences.</p>
-        <div className="footer-links"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><span>© {new Date().getFullYear()} Asteron Interactive</span></div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
+
